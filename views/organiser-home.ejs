@@ -1,0 +1,103 @@
+<%- include('partials/header', { title: 'Organiser Home Page' }) %>
+
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Organiser Home Page</p>
+            <h1><%= settings.site_name %></h1>
+            <p class="lead"><%= settings.site_description %></p>
+        </div>
+        <div class="toolbar">
+            <form action="/organiser/create-event" method="post" class="inline-form">
+                <button type="submit">+ Create New Event</button>
+            </form>
+            <a class="button secondary" href="/organiser/settings">Site Settings</a>
+            <a class="button ghost" href="/organiser/logout">Log out</a>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Published events</h2>
+            <span class="badge green"><%= publishedEvents.length %></span>
+        </div>
+        <% if (publishedEvents.length === 0) { %>
+            <p class="empty">Nothing published yet — publish a draft below to make it bookable.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Title</th>
+                        <th>Event date</th>
+                        <th>Created</th>
+                        <th>Published</th>
+                        <th>Tickets</th>
+                        <th>Sharing link</th>
+                        <th></th>
+                    </tr>
+                    <% publishedEvents.forEach(function(event) { %>
+                        <tr>
+                            <td class="cell-title"><%= event.title %></td>
+                            <td><%= formatDate(event.event_date) %></td>
+                            <td class="cell-muted"><%= formatDate(event.created_at) %></td>
+                            <td class="cell-muted"><%= formatDate(event.published_at) %></td>
+                            <td>
+                                <span class="pill">Full: <%= event.booked_full %>/<%= event.full_price_tickets %></span>
+                                <span class="pill">Concession: <%= event.booked_concession %>/<%= event.concession_tickets %></span>
+                            </td>
+                            <td><a class="share-link" href="/attendee/event/<%= event.event_id %>">/attendee/event/<%= event.event_id %></a></td>
+                            <td class="actions">
+                                <a class="button small secondary" href="/organiser/event-bookings/<%= event.event_id %>">Bookings</a>
+                                <form action="/organiser/delete-event/<%= event.event_id %>" method="post" class="inline-form" onsubmit="return confirm('Delete this event? This cannot be undone.');">
+                                    <button type="submit" class="danger small">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Draft events</h2>
+            <span class="badge amber"><%= draftEvents.length %></span>
+        </div>
+        <% if (draftEvents.length === 0) { %>
+            <p class="empty">No drafts. Press "+ Create New Event" to start one.</p>
+        <% } else { %>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Title</th>
+                        <th>Event date</th>
+                        <th>Created</th>
+                        <th>Tickets</th>
+                        <th></th>
+                    </tr>
+                    <% draftEvents.forEach(function(event) { %>
+                        <tr>
+                            <td class="cell-title"><%= event.title %></td>
+                            <td><%= formatDate(event.event_date) %></td>
+                            <td class="cell-muted"><%= formatDate(event.created_at) %></td>
+                            <td>
+                                <span class="pill">Full: <%= event.full_price_tickets %></span>
+                                <span class="pill">Concession: <%= event.concession_tickets %></span>
+                            </td>
+                            <td class="actions">
+                                <a class="button small secondary" href="/organiser/edit-event/<%= event.event_id %>">Edit</a>
+                                <form action="/organiser/publish-event/<%= event.event_id %>" method="post" class="inline-form">
+                                    <button type="submit" class="small">Publish</button>
+                                </form>
+                                <form action="/organiser/delete-event/<%= event.event_id %>" method="post" class="inline-form" onsubmit="return confirm('Delete this event? This cannot be undone.');">
+                                    <button type="submit" class="danger small">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+<%- include('partials/footer') %>

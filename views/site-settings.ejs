@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: 'Site Settings', narrow: true }) %>
+
+    <p class="eyebrow">Organiser</p>
+    <h1>Site Settings</h1>
+    <p class="lead">The name and description shown on your home pages.</p>
+
+    <% if (errors.length > 0) { %>
+        <ul class="errors">
+            <% errors.forEach(function(error) { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <section class="card">
+        <form action="/organiser/settings" method="post">
+            <p>
+                <label for="site_name">Site name</label>
+                <input id="site_name" type="text" name="site_name" value="<%= settings.site_name %>" required />
+            </p>
+            <p>
+                <label for="site_description">Site description</label>
+                <input id="site_description" type="text" name="site_description" value="<%= settings.site_description %>" required />
+            </p>
+            <button type="submit" class="wide">Save Settings</button>
+        </form>
+    </section>
+
+    <p><a class="button ghost" href="/organiser">&larr; Back to Organiser Home Page</a></p>
+
+<%- include('partials/footer') %>

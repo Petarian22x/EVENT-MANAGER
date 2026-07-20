@@ -1,0 +1,69 @@
+<%- include('partials/header', { title: 'Attendee Event Page', narrow: true }) %>
+
+    <p class="eyebrow">Attendee Event Page</p>
+    <h1><%= event.title %></h1>
+    <p class="meta"><span class="pill">&#128197; <%= formatDate(event.event_date) %></span></p>
+    <% if (event.description) { %>
+        <p class="description"><%= event.description %></p>
+    <% } %>
+
+    <div class="ticket-grid">
+        <div class="ticket-card">
+            <span class="ticket-type">Full price</span>
+            <span class="ticket-price">&pound;<%= event.full_price.toFixed(2) %></span>
+            <span class="ticket-left <%= event.full_remaining === 0 ? 'sold-out' : '' %>">
+                <%= event.full_remaining %> left
+            </span>
+        </div>
+        <div class="ticket-card">
+            <span class="ticket-type">Concession</span>
+            <span class="ticket-price">&pound;<%= event.concession_price.toFixed(2) %></span>
+            <span class="ticket-left <%= event.concession_remaining === 0 ? 'sold-out' : '' %>">
+                <%= event.concession_remaining %> left
+            </span>
+        </div>
+    </div>
+
+    <% if (cancelled) { %>
+        <p class="success">Your booking has been cancelled and the tickets released.</p>
+    <% } %>
+
+    <% if (errors.length > 0) { %>
+        <ul class="errors">
+            <% errors.forEach(function(error) { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <% if (event.full_remaining > 0 || event.concession_remaining > 0) { %>
+        <section class="card">
+            <div class="card-header"><h2>Book tickets</h2></div>
+            <form action="/attendee/event/<%= event.event_id %>/book" method="post"
+                  data-booking-form data-full-price="<%= event.full_price %>" data-concession-price="<%= event.concession_price %>">
+                <p>
+                    <label for="attendee_name">Your name</label>
+                    <input id="attendee_name" type="text" name="attendee_name" placeholder="e.g. Alex Taylor" required />
+                </p>
+                <div class="field-row">
+                    <p>
+                        <label for="full_tickets">Full price tickets</label>
+                        <input id="full_tickets" type="number" name="full_tickets" min="0" max="<%= event.full_remaining %>" step="1" value="0" required />
+                    </p>
+                    <p>
+                        <label for="concession_tickets">Concession tickets</label>
+                        <input id="concession_tickets" type="number" name="concession_tickets" min="0" max="<%= event.concession_remaining %>" step="1" value="0" required />
+                    </p>
+                </div>
+                <p class="booking-total-row">Total: <span id="booking-total">&pound;0.00</span></p>
+                <button type="submit" class="wide">Book</button>
+            </form>
+        </section>
+        <script src="/booking.js"></script>
+    <% } else { %>
+        <div class="card"><p class="empty">Sorry, this event is sold out.</p></div>
+    <% } %>
+
+    <p><a class="button ghost" href="/attendee">&larr; Back to Attendee Home Page</a></p>
+
+<%- include('partials/footer') %>

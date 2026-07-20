@@ -1,0 +1,31 @@
+<%- include('partials/header', { title: 'Organiser Login', narrow: true }) %>
+
+    <div class="login-wrap">
+        <section class="card login-card">
+            <p class="eyebrow">Organiser</p>
+            <h1>Log in</h1>
+            <p class="lead">You must log in to manage events.</p>
+
+            <% if (error) { %>
+                <ul class="errors">
+                    <li><%= error %></li>
+                </ul>
+            <% } %>
+
+            <form action="/organiser/login" method="post">
+                <p>
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" required />
+                </p>
+                <p>
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" required />
+                </p>
+                <button type="submit" class="wide">Log in</button>
+            </form>
+
+            <p class="meta"><a href="/">&larr; Back to Home</a></p>
+        </section>
+    </div>
+
+<%- include('partials/footer') %>

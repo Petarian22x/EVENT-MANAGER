@@ -1,0 +1,38 @@
+<%- include('partials/header', { title: 'Attendee Home Page' }) %>
+
+    <div class="hero">
+        <p class="eyebrow">Attendee Home Page</p>
+        <h1><%= settings.site_name %></h1>
+        <p class="lead"><%= settings.site_description %></p>
+    </div>
+
+    <h2 class="section-title">Upcoming events</h2>
+    <% if (events.length === 0) { %>
+        <div class="card"><p class="empty">There are no events available to book right now. Check back soon!</p></div>
+    <% } else { %>
+        <ul class="event-list">
+            <% events.forEach(function(event) { %>
+                <li>
+                    <a href="/attendee/event/<%= event.event_id %>">
+                        <span class="event-title"><%= event.title %></span>
+                        <span class="event-date"><%= formatDate(event.event_date) %></span>
+                        <span class="event-go" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <section class="card">
+        <form action="/attendee/find-booking" method="get">
+            <label for="reference">Have a booking? Enter your reference code to view or cancel it</label>
+            <div class="find-row">
+                <input id="reference" type="text" name="reference" placeholder="e.g. 3F9A2C1B" required />
+                <button type="submit">Find my booking</button>
+            </div>
+        </form>
+    </section>
+
+    <p><a class="button ghost" href="/">&larr; Back to Home</a></p>
+
+<%- include('partials/footer') %>

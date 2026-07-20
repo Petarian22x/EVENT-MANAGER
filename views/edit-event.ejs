@@ -1,0 +1,68 @@
+<%- include('partials/header', { title: 'Organiser Edit Event Page', narrow: true }) %>
+
+    <p class="eyebrow">Organiser Edit Event Page</p>
+    <h1>Edit event</h1>
+    <p class="meta">
+        <span class="pill">Created: <%= formatDate(event.created_at) %></span>
+        <% if (event.last_modified) { %>
+            <span class="pill">Last modified: <%= formatDate(event.last_modified) %></span>
+        <% } %>
+    </p>
+
+    <% if (errors.length > 0) { %>
+        <ul class="errors">
+            <% errors.forEach(function(error) { %>
+                <li><%= error %></li>
+            <% }) %>
+        </ul>
+    <% } %>
+
+    <section class="card">
+        <form action="/organiser/edit-event/<%= event.event_id %>" method="post">
+            <input type="hidden" name="created_at" value="<%= event.created_at %>" />
+            <p>
+                <label for="title">Event title</label>
+                <input id="title" type="text" name="title" value="<%= event.title %>" required />
+            </p>
+            <p>
+                <label for="description">Event description</label>
+                <textarea id="description" name="description" rows="4" placeholder="What should attendees know about this event?"><%= event.description %></textarea>
+            </p>
+            <p>
+                <label for="event_date">Event date and time</label>
+                <input id="event_date" type="datetime-local" name="event_date" value="<%= event.event_date %>" required />
+            </p>
+
+            <div class="field-row">
+                <fieldset>
+                    <legend>Full price tickets</legend>
+                    <p>
+                        <label for="full_price_tickets">Number for sale</label>
+                        <input id="full_price_tickets" type="number" name="full_price_tickets" min="0" step="1" value="<%= event.full_price_tickets %>" required />
+                    </p>
+                    <p>
+                        <label for="full_price">Price (&pound;)</label>
+                        <input id="full_price" type="number" name="full_price" min="0" step="0.01" value="<%= event.full_price %>" required />
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Concession tickets</legend>
+                    <p>
+                        <label for="concession_tickets">Number for sale</label>
+                        <input id="concession_tickets" type="number" name="concession_tickets" min="0" step="1" value="<%= event.concession_tickets %>" required />
+                    </p>
+                    <p>
+                        <label for="concession_price">Price (&pound;)</label>
+                        <input id="concession_price" type="number" name="concession_price" min="0" step="0.01" value="<%= event.concession_price %>" required />
+                    </p>
+                </fieldset>
+            </div>
+
+            <button type="submit" class="wide">Submit Changes</button>
+        </form>
+    </section>
+
+    <p><a class="button ghost" href="/organiser">&larr; Back to Organiser Home Page</a></p>
+
+<%- include('partials/footer') %>

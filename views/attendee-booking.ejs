@@ -1,0 +1,51 @@
+<%- include('partials/header', { title: 'Your Booking', narrow: true }) %>
+
+    <% if (justBooked) { %>
+        <p class="success">&#10003; Your booking has been confirmed. Thank you!</p>
+    <% } %>
+
+    <p class="eyebrow">Attendee &middot; Booking</p>
+    <h1><%= booking.title %></h1>
+    <p class="meta"><span class="pill">&#128197; <%= formatDate(booking.event_date) %></span></p>
+
+    <section class="card">
+        <p class="reference-label">Your booking reference</p>
+        <p class="reference-code"><%= booking.booking_reference %></p>
+        <p class="cell-muted">Keep this code safe &mdash; you will need it to view or cancel your booking.
+            You can look it up any time from the "Find my booking" box on the Attendee Home Page.</p>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <td><%= booking.attendee_name %></td>
+            </tr>
+            <tr>
+                <th>Full price tickets</th>
+                <td><%= booking.full_tickets %> &times; &pound;<%= booking.full_price.toFixed(2) %></td>
+            </tr>
+            <tr>
+                <th>Concession tickets</th>
+                <td><%= booking.concession_tickets %> &times; &pound;<%= booking.concession_price.toFixed(2) %></td>
+            </tr>
+            <tr>
+                <th>Total</th>
+                <td><strong>&pound;<%= (booking.full_tickets * booking.full_price + booking.concession_tickets * booking.concession_price).toFixed(2) %></strong></td>
+            </tr>
+            <tr>
+                <th>Booked at</th>
+                <td><%= formatDate(booking.booked_at) %></td>
+            </tr>
+        </table>
+
+        <form action="/attendee/booking/<%= booking.booking_reference %>/cancel" method="post"
+              onsubmit="return confirm('Cancel this booking? Your tickets will be released.');">
+            <button type="submit" class="danger">Cancel this booking</button>
+        </form>
+    </section>
+
+    <p>
+        <a class="button ghost" href="/attendee/event/<%= booking.event_id %>">&larr; Back to the event</a>
+        <a class="button ghost" href="/attendee">Attendee Home Page</a>
+    </p>
+
+<%- include('partials/footer') %>

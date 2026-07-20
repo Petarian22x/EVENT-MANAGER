@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Event Manager' }) %>
+
+    <div class="hero">
+        <h1>Event Manager</h1>
+        <p class="lead">Create, publish and book events — all in one place.</p>
+    </div>
+
+    <div class="choice-grid">
+        <a class="choice-card" href="/organiser">
+            <span class="choice-icon" aria-hidden="true">&#128203;</span>
+            <span class="choice-title">Organiser Home Page</span>
+            <span class="choice-text">Create events, manage tickets, publish and track bookings.</span>
+            <span class="choice-cta">Go to organiser &rarr;</span>
+        </a>
+        <a class="choice-card" href="/attendee">
+            <span class="choice-icon" aria-hidden="true">&#127903;&#65039;</span>
+            <span class="choice-title">Attendee Home Page</span>
+            <span class="choice-text">Browse upcoming events and book your tickets in seconds.</span>
+            <span class="choice-cta">Browse events &rarr;</span>
+        </a>
+    </div>
+
+<%- include('partials/footer') %>

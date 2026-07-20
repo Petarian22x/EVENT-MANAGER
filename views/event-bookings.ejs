@@ -1,0 +1,60 @@
+<%- include('partials/header', { title: 'Event Bookings' }) %>
+
+    <p class="eyebrow">Organiser &middot; Bookings</p>
+    <h1><%= event.title %></h1>
+    <p class="meta"><span class="pill">&#128197; <%= formatDate(event.event_date) %></span></p>
+
+    <section class="card">
+        <div class="card-header">
+            <h2>Bookings</h2>
+            <span class="badge green"><%= bookings.length %></span>
+            <% if (bookings.length > 0) { %>
+                <a class="button small secondary push-right" href="/organiser/event-bookings/<%= event.event_id %>/csv">Export CSV</a>
+            <% } %>
+        </div>
+        <% if (bookings.length === 0) { %>
+            <p class="empty">No bookings have been made for this event yet.</p>
+        <% } else { %>
+            <%
+                // Work out the totals across all bookings for the summary row
+                let totalFull = 0;
+                let totalConcession = 0;
+                bookings.forEach(function(booking) {
+                    totalFull += booking.full_tickets;
+                    totalConcession += booking.concession_tickets;
+                });
+                const totalTaken = totalFull * event.full_price + totalConcession * event.concession_price;
+            %>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Attendee</th>
+                        <th>Full price tickets</th>
+                        <th>Concession tickets</th>
+                        <th>Booked at</th>
+                    </tr>
+                    <% bookings.forEach(function(booking) { %>
+                        <tr>
+                            <td><code><%= booking.booking_reference %></code></td>
+                            <td class="cell-title"><%= booking.attendee_name %></td>
+                            <td><%= booking.full_tickets %></td>
+                            <td><%= booking.concession_tickets %></td>
+                            <td class="cell-muted"><%= formatDate(booking.booked_at) %></td>
+                        </tr>
+                    <% }) %>
+                    <tr class="totals">
+                        <td></td>
+                        <td>Total</td>
+                        <td><%= totalFull %> / <%= event.full_price_tickets %></td>
+                        <td><%= totalConcession %> / <%= event.concession_tickets %></td>
+                        <td>Revenue: &pound;<%= totalTaken.toFixed(2) %></td>
+                    </tr>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <p><a class="button ghost" href="/organiser">&larr; Back to Organiser Home Page</a></p>
+
+<%- include('partials/footer') %>

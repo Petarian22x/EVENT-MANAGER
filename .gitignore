@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# SQLite database (generated from db_schema.sql)
+database.db
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
